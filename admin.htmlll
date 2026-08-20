@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Syed Akhil Orders Portal</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    body { background-color: #0f172a; color: #f8fafc; }
+  </style>
+</head>
+<body class="admin-body">
+
+  <!-- Login Modal Overlay -->
+  <div id="loginOverlay" class="modal-overlay active">
+    <div class="modal-card" style="background: #1e293b; color: #fff; border: 1px solid #334155;">
+      <div style="text-align: center; margin-bottom: 1.5rem;">
+        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🔒</div>
+        <h2 style="font-family: 'Space Grotesk', sans-serif;">Syed Akhil Admin Portal</h2>
+        <p style="color: #94a3b8; font-size: 0.9rem;">Sign in to manage customer orders & service calls</p>
+      </div>
+
+      <form id="adminLoginForm">
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label class="form-label" style="color: #cbd5e1;">Username</label>
+          <input type="text" id="adminUser" class="form-input" style="background: #0f172a; color: #fff; border-color: #334155;" value="admin" required>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1.5rem;">
+          <label class="form-label" style="color: #cbd5e1;">Password</label>
+          <input type="password" id="adminPass" class="form-input" style="background: #0f172a; color: #fff; border-color: #334155;" placeholder="••••••••" required>
+          <div style="font-size: 0.75rem; color: #64748b; margin-top: 0.3rem;">Default password: <code>admin123</code></div>
+        </div>
+
+        <div id="loginError" style="color: #f87171; font-size: 0.85rem; margin-bottom: 1rem; display: none; text-align: center;"></div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.85rem;">
+          🔑 Login to Dashboard
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Main Interface -->
+  <div id="adminMain" style="display: none;">
+
+    <!-- Top Admin Header -->
+    <header class="admin-header">
+      <div class="container flex justify-between items-center">
+        <div class="flex items-center gap-2">
+          <div class="brand-icon-box" style="width: 36px; height: 36px; font-size: 1.1rem;">📊</div>
+          <div>
+            <h1 style="font-size: 1.2rem; font-family: 'Space Grotesk', sans-serif; font-weight: 700; margin: 0;">Syed Akhil Order Management</h1>
+            <div style="font-size: 0.75rem; color: #94a3b8;">Water Purifier & AC Service Portal</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span style="font-size: 0.9rem; color: #cbd5e1;">Logged in as: <strong id="currentAdminName">admin</strong></span>
+          <button onclick="refreshDashboard()" class="btn btn-outline" style="color: #fff; border-color: #475569; padding: 0.5rem 1rem; font-size: 0.85rem;">
+            🔄 Refresh
+          </button>
+          <button onclick="adminLogout()" class="btn btn-outline" style="color: #f87171; border-color: #991b1b; padding: 0.5rem 1rem; font-size: 0.85rem;">
+            🚪 Logout
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container" style="padding: 2.5rem 1.5rem;">
+
+      <!-- Key Metrics Stats Cards -->
+      <div class="admin-stats-grid">
+        <div class="admin-stat-card">
+          <h4>Total Service Orders</h4>
+          <div class="val" id="statTotal">0</div>
+        </div>
+        <div class="admin-stat-card" style="border-left: 4px solid #f59e0b;">
+          <h4>Pending Action</h4>
+          <div class="val" id="statPending" style="color: #f59e0b;">0</div>
+        </div>
+        <div class="admin-stat-card" style="border-left: 4px solid #a855f7;">
+          <h4>In Progress</h4>
+          <div class="val" id="statInProgress" style="color: #c084fc;">0</div>
+        </div>
+        <div class="admin-stat-card" style="border-left: 4px solid #22c55e;">
+          <h4>Completed Services</h4>
+          <div class="val" id="statCompleted" style="color: #4ade80;">0</div>
+        </div>
+        <div class="admin-stat-card" style="border-left: 4px solid #38bdf8;">
+          <h4>Total Revenue</h4>
+          <div class="val" id="statRevenue" style="color: #38bdf8;">₹0</div>
+        </div>
+      </div>
+
+      <!-- Filters & Search Toolbar -->
+      <div style="background: #1e293b; padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid #334155; margin-bottom: 1.5rem;" class="flex justify-between items-center flex-wrap gap-2">
+        
+        <div class="flex items-center gap-2 flex-wrap" style="flex-grow: 1;">
+          <input type="text" id="adminSearch" onkeyup="debounceSearch()" class="form-input" placeholder="🔍 Search name, phone, order code..." style="max-width: 320px; background: #0f172a; color: #fff; border-color: #334155;">
+
+          <select id="filterAppliance" onchange="loadOrders()" class="form-select" style="max-width: 180px; background: #0f172a; color: #fff; border-color: #334155;">
+            <option value="All">All Appliances</option>
+            <option value="Water Purifier">💧 Water Purifier</option>
+            <option value="Air Conditioner">❄️ Air Conditioner</option>
+          </select>
+
+          <select id="filterStatus" onchange="loadOrders()" class="form-select" style="max-width: 180px; background: #0f172a; color: #fff; border-color: #334155;">
+            <option value="All">All Statuses</option>
+            <option value="Pending">🟡 Pending</option>
+            <option value="Confirmed">🔵 Confirmed</option>
+            <option value="In Progress">🟣 In Progress</option>
+            <option value="Completed">🟢 Completed</option>
+            <option value="Cancelled">🔴 Cancelled</option>
+          </select>
+        </div>
+
+        <div>
+          <button onclick="exportToCSV()" class="btn btn-outline" style="color: #38bdf8; border-color: #0284c7; padding: 0.6rem 1.25rem;">
+            📥 Export Orders CSV
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Orders Table -->
+      <div class="admin-table-wrapper">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Order Code</th>
+              <th>Customer Details</th>
+              <th>Appliance & Service</th>
+              <th>Address & Time</th>
+              <th>Status</th>
+              <th>Notes / Estimate</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTableBody">
+            <tr>
+              <td colspan="7" style="text-align: center; color: #94a3b8; padding: 3rem;">
+                ⌛ Loading service orders...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Edit Order Status & Notes Modal -->
+  <div id="editModal" class="modal-overlay">
+    <div class="modal-card" style="background: #1e293b; color: #fff; border: 1px solid #334155;">
+      <h3 style="font-family: 'Space Grotesk', sans-serif; margin-bottom: 1rem; border-bottom: 1px solid #334155; padding-bottom: 0.75rem;">
+        Update Order: <span id="editOrderCodeDisplay" style="color: var(--accent-cyan);">AKH-00000</span>
+      </h3>
+
+      <form id="editOrderForm">
+        <input type="hidden" id="editOrderId">
+
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label class="form-label" style="color: #cbd5e1;">Order Status</label>
+          <select id="editStatus" class="form-select" style="background: #0f172a; color: #fff; border-color: #334155;">
+            <option value="Pending">🟡 Pending (New Order)</option>
+            <option value="Confirmed">🔵 Confirmed (Technician Scheduled)</option>
+            <option value="In Progress">🟣 In Progress (Service Underway)</option>
+            <option value="Completed">🟢 Completed (Work Finished)</option>
+            <option value="Cancelled">🔴 Cancelled</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label class="form-label" style="color: #cbd5e1;">Estimated / Service Cost (₹)</label>
+          <input type="number" step="0.01" id="editCost" class="form-input" style="background: #0f172a; color: #fff; border-color: #334155;" placeholder="e.g. 850.00">
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1.5rem;">
+          <label class="form-label" style="color: #cbd5e1;">Admin / Technician Notes</label>
+          <textarea id="editAdminNotes" class="form-textarea" rows="3" style="background: #0f172a; color: #fff; border-color: #334155;" placeholder="e.g. Replaced RO membrane cartridge. Customer satisfied."></textarea>
+        </div>
+
+        <div class="flex gap-2">
+          <button type="submit" class="btn btn-primary" style="flex: 1;">
+            💾 Save Changes
+          </button>
+          <button type="button" onclick="closeEditModal()" class="btn btn-outline" style="color: #cbd5e1; border-color: #475569; flex: 1;">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>
