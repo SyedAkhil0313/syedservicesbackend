@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index.py" },
+    { "source": "/admin.html", "destination": "/public/admin.html" },
+    { "source": "/admin", "destination": "/public/admin.html" },
+    { "source": "/css/(.*)", "destination": "/public/css/$1" },
+    { "source": "/js/(.*)", "destination": "/public/js/$1" },
+    { "source": "/(.*)", "destination": "/public/index.html" }
+  ]
+}

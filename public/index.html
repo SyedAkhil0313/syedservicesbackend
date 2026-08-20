@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Syed Akhil - Water Purifier & Air Conditioner Services</title>
+  <meta name="description" content="Expert Water Purifier and AC repair, installation, and deep servicing by Syed Akhil. Fast doorstep service within 60 minutes. Call 7676341191.">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Top Contact Bar -->
+  <div class="top-contact-bar">
+    <div class="container">
+      <div class="top-contact-info">
+        <span>📍 Express Doorstep Service in Your City</span>
+        <a href="tel:7676341191">📞 +91 7676341191</a>
+        <a href="mailto:syedakhilwaterpurifierservice@gmail.com">✉️ syedakhilwaterpurifierservice@gmail.com</a>
+        <span style="color: var(--accent-cyan); font-weight: 600;">🌐 syedakhilservices.com</span>
+      </div>
+      <div>
+        <a href="/admin.html" style="color: #94a3b8; font-size: 0.85rem; font-weight: 600;">🔑 Admin Portal</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header / Navigation -->
+  <header class="header-main">
+    <div class="container header-container">
+      <a href="#" class="brand-logo">
+        <div class="brand-icon-box">💧</div>
+        <div>
+          <div>Syed Akhil Services</div>
+          <div style="font-size: 0.75rem; color: var(--text-muted); font-weight: 500; font-family: sans-serif;">Water Purifier & AC Experts</div>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#booking">Book Service</a></li>
+        <li><a href="#track">Track Order</a></li>
+        <li><a href="#why-us">Why Choose Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-cta">
+        <a href="https://wa.me/917676341191?text=Hi%20Syed%20Akhil,%20I%20need%20service%20for%20my%20appliance" target="_blank" class="btn btn-whatsapp">
+          💬 WhatsApp
+        </a>
+        <a href="#booking" class="btn btn-primary">Book Now</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge">⚡ Certified Doorstep Service in 60 Mins</div>
+        <h1 class="hero-title">Expert <span>Water Purifier</span> & <span>Air Conditioner</span> Repair & Installation</h1>
+        <p class="hero-subtitle">
+          Professional, hassle-free repair, deep chemical jet servicing, and new installations for all major RO water purifiers and AC brands by <strong>Syed Akhil</strong>.
+        </p>
+        
+        <div class="flex gap-2" style="flex-wrap: wrap;">
+          <a href="#booking" class="btn btn-primary" style="padding: 1rem 2rem; font-size: 1.05rem;">
+            🛠️ Book Service Online
+          </a>
+          <a href="tel:7676341191" class="btn btn-outline" style="color: #fff; border-color: #475569; padding: 1rem 2rem; font-size: 1.05rem;">
+            📞 Call 7676341191
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <h3>100%</h3>
+            <p>Genuine Parts</p>
+          </div>
+          <div class="stat-item">
+            <h3>30 Days</h3>
+            <p>Service Warranty</p>
+          </div>
+          <div class="stat-item">
+            <h3>4.9 ★</h3>
+            <p>Customer Rating</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Booking Preview Box -->
+      <div class="hero-card">
+        <h3>🚀 Instant Quick Booking</h3>
+        <p style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 1.25rem;">Select your appliance to get an instant technician visit schedule:</p>
+        
+        <form id="heroQuickForm">
+          <div class="form-group" style="margin-bottom: 1rem;">
+            <label class="form-label" style="color: #cbd5e1;">Appliance Type</label>
+            <select id="quickAppliance" class="form-select" style="background: #0f172a; color: #fff; border-color: #334155;">
+              <option value="Water Purifier">💧 Water Purifier (RO/UV/UF)</option>
+              <option value="Air Conditioner">❄️ Air Conditioner (Split/Window)</option>
+              <option value="Both">💧❄️ Both Water Purifier & AC</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 1rem;">
+            <label class="form-label" style="color: #cbd5e1;">Service Needed</label>
+            <select id="quickService" class="form-select" style="background: #0f172a; color: #fff; border-color: #334155;">
+              <option value="Full Service">🧼 Deep Servicing & Cleaning</option>
+              <option value="Repair">🔧 Repair & Diagnosis</option>
+              <option value="New Installation">📦 New Installation / Uninstallation</option>
+            </select>
+          </div>
+
+          <button type="button" onclick="scrollToBookingWithPreset()" class="btn btn-primary" style="width: 100%; padding: 0.9rem;">
+            Proceed to Details ➔
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Showcase Section -->
+  <section id="services" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">What We Offer</span>
+        <h2 class="section-title">Our Premium Repair & Installation Services</h2>
+        <p style="color: var(--text-muted);">From RO membrane filter replacements to AC gas charging and split AC mounting, we handle everything with precision.</p>
+      </div>
+
+      <div class="services-tabs">
+        <button class="tab-btn active" onclick="filterServices('all')">All Services</button>
+        <button class="tab-btn" onclick="filterServices('water')">💧 Water Purifier</button>
+        <button class="tab-btn" onclick="filterServices('ac')">❄️ Air Conditioner</button>
+      </div>
+
+      <div class="services-grid" id="servicesGrid">
+        
+        <!-- Water Purifier Repair -->
+        <div class="service-card water-card" data-category="water">
+          <div class="service-icon">🛠️</div>
+          <h3 class="service-title">Water Purifier Repair</h3>
+          <p class="service-desc">Fixing low water flow, leakage, bad taste, noisy pump, TDS level imbalance, and power errors across Kent, Aquaguard, Pureit, Havells & all brands.</p>
+          <ul class="service-features">
+            <li>TDS Check & Calibration</li>
+            <li>Leak Repair & Tube Replacement</li>
+            <li>Booster Pump & Adapter Diagnosis</li>
+          </ul>
+          <a href="#booking" class="btn btn-outline" style="width: 100%;">Book Repair</a>
+        </div>
+
+        <!-- Water Purifier Deep Servicing -->
+        <div class="service-card water-card" data-category="water">
+          <div class="service-icon">🧼</div>
+          <h3 class="service-title">Deep Servicing & Filter Change</h3>
+          <p class="service-desc">Comprehensive RO, UV, UF membrane replacement, sediment filter cleaning, carbon block change, and full system sanitization.</p>
+          <ul class="service-features">
+            <li>Original RO/UV Filter Cartridges</li>
+            <li>Post-Carbon & Mineral Cartridge Refill</li>
+            <li>System Flush & Sanitization</li>
+          </ul>
+          <a href="#booking" class="btn btn-outline" style="width: 100%;">Book Filter Service</a>
+        </div>
+
+        <!-- Water Purifier Installation -->
+        <div class="service-card water-card" data-category="water">
+          <div class="service-icon">📦</div>
+          <h3 class="service-title">New Installation & Uninstallation</h3>
+          <p class="service-desc">Professional wall mounting, inlet valve installation, waste pipe routing, and relocation of your water purifier with zero hassle.</p>
+          <ul class="service-features">
+            <li>Safe Relocation & Dismantling</li>
+            <li>Inlet Diverter Valve Fitting</li>
+            <li>Post-installation Pressure Testing</li>
+          </ul>
+          <a href="#booking" class="btn btn-outline" style="width: 100%;">Book Installation</a>
+        </div>
+
+        <!-- AC Deep Jet Servicing -->
+        <div class="service-card ac-card" data-category="ac">
+          <div class="service-icon">❄️</div>
+          <h3 class="service-title">AC Deep Jet Chemical Servicing</h3>
+          <p class="service-desc">High-pressure foam & jet water wash for indoor cooling coils, outdoor condenser unit, blower fan, and drain line cleaning.</p>
+          <ul class="service-features">
+            <li>High Pressure Jet Cleaning</li>
+            <li>Mold & Bacteria Disinfection</li>
+            <li>Improves Cooling & Energy Efficiency</li>
+          </ul>
+          <a href="#booking" class="btn btn-outline" style="width: 100%;">Book AC Wash</a>
+        </div>
+
+        <!-- AC Repair & Gas Refill -->
+        <div class="service-card ac-card" data-category="ac">
+          <div class="service-icon">🔧</div>
+          <h3 class="service-title">AC Repair & Gas Charging</h3>
+          <p class="service-desc">Expert diagnosis for non-cooling ACs, gas leak testing, R32 / R410 / R22 gas refill, PCB circuit repair, and compressor fixes.</p>
+          <ul class="service-features">
+            <li>Nitrogen Pressure Leak Detection</li>
+            <li>100% Pure Refrigerant Gas Charging</li>
+            <li>Capacitor & PCB Board Repair</li>
+          </ul>
+          <a href="#booking" class="btn btn-outline" style="width: 100%;">Book Repair</a>
+        </div>
+
+        <!-- AC Installation & Dismantling -->
+        <div class="service-card ac-card" data-category="ac">
+          <div class="service-icon">🏠</div>
+          <h3 class="service-title">New AC Installation & Mounting</h3>
+          <p class="service-desc">Precision wall bracket mounting for Split and Window ACs, copper pipe vacuuming, insulation wrapping, and outdoor stand fitting.</p>
+          <ul class="service-features">
+            <li>Vibration-Free Mounting</li>
+            <li>Copper Pipe Soldering & Vacuum</li>
+            <li>Electrical Wiring & Testing</li>
+          </ul>
+          <a href="#booking" class="btn btn-outline" style="width: 100%;">Book AC Installation</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Online Booking Form Section -->
+  <section id="booking" class="section booking-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Easy Online Schedule</span>
+        <h2 class="section-title">Book a Technician Visit</h2>
+        <p style="color: var(--text-muted);">Fill out your details below. Syed Akhil will confirm your booking and send a technician to your door.</p>
+      </div>
+
+      <div class="booking-card">
+        <form id="bookingForm">
+          
+          <div style="margin-bottom: 2rem;">
+            <label class="form-label" style="font-size: 1rem; margin-bottom: 0.75rem; display: block;">1. Select Appliance Category</label>
+            <div class="appliance-selector">
+              <div class="appliance-option selected" id="optWater" onclick="selectAppliance('Water Purifier')">
+                <span class="icon">💧</span>
+                <strong>Water Purifier</strong>
+                <div style="font-size: 0.8rem; color: var(--text-muted);">RO / UV / UF System</div>
+              </div>
+              <div class="appliance-option" id="optAC" onclick="selectAppliance('Air Conditioner')">
+                <span class="icon">❄️</span>
+                <strong>Air Conditioner</strong>
+                <div style="font-size: 0.8rem; color: var(--text-muted);">Split / Window AC</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            
+            <div class="form-group">
+              <label class="form-label">Service Type *</label>
+              <select id="serviceType" class="form-select" required>
+                <option value="Full Service">🧼 Full Service & Deep Cleaning</option>
+                <option value="Repair">🔧 General Repair & Troubleshooting</option>
+                <option value="New Installation">📦 New Unit Installation</option>
+                <option value="Uninstallation">🛠️ Dismantling / Uninstallation</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Your Full Name *</label>
+              <input type="text" id="customerName" class="form-input" placeholder="e.g. Rahul Sharma" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Mobile Phone Number *</label>
+              <input type="tel" id="customerPhone" class="form-input" placeholder="10-digit mobile number" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Email Address (Optional)</label>
+              <input type="email" id="customerEmail" class="form-input" placeholder="name@example.com">
+            </div>
+
+            <div class="form-group full-width">
+              <label class="form-label">Service Address & Landmark *</label>
+              <textarea id="customerAddress" class="form-textarea" rows="3" placeholder="House/Flat No, Street Name, Area, Landmark" required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Preferred Date</label>
+              <input type="date" id="preferredDate" class="form-input">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Preferred Time Slot</label>
+              <select id="preferredTime" class="form-select">
+                <option value="Morning (9 AM - 12 PM)">Morning (9 AM - 12 PM)</option>
+                <option value="Afternoon (12 PM - 4 PM)">Afternoon (12 PM - 4 PM)</option>
+                <option value="Evening (4 PM - 8 PM)">Evening (4 PM - 8 PM)</option>
+              </select>
+            </div>
+
+            <div class="form-group full-width">
+              <label class="form-label">Specific Issue or Notes (Optional)</label>
+              <input type="text" id="customerNotes" class="form-input" placeholder="e.g. Water taste bad, AC leaking water indoors, etc.">
+            </div>
+
+          </div>
+
+          <div style="margin-top: 2rem; text-align: center;">
+            <button type="submit" class="btn btn-primary" style="padding: 1rem 3rem; font-size: 1.1rem; width: 100%; max-width: 400px;">
+              🚀 Confirm Booking Request
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Track Order Section -->
+  <section id="track" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Real-Time Updates</span>
+        <h2 class="section-title">Track Your Service Booking</h2>
+        <p style="color: var(--text-muted);">Enter your Order Code (e.g. AKH-12345) or Mobile Phone Number to check current service status.</p>
+      </div>
+
+      <div class="track-card">
+        <div class="track-input-group">
+          <input type="text" id="trackQuery" class="form-input" placeholder="Enter Order Code or Phone Number" style="font-size: 1.05rem;">
+          <button type="button" onclick="trackOrder()" class="btn btn-primary">
+            🔍 Track
+          </button>
+        </div>
+
+        <div id="trackingResult" class="tracking-result-box" style="display: none;">
+          <!-- Dynamic JS will populate here -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Owner Info Section -->
+  <section id="contact" class="section" style="background: #0f172a; color: #fff;">
+    <div class="container">
+      <div class="grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem;">
+        
+        <div>
+          <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 2rem; margin-bottom: 1rem;">Syed Akhil Services</h2>
+          <p style="color: #94a3b8; margin-bottom: 1.5rem;">Dedicated to delivering pure water and crisp cool air to your home and business with 100% satisfaction guaranteed.</p>
+          
+          <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <span style="font-size: 1.25rem;">👤</span>
+              <div>
+                <div style="color: #94a3b8; font-size: 0.8rem;">Business Owner</div>
+                <strong>Syed Akhil</strong>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <span style="font-size: 1.25rem;">📞</span>
+              <div>
+                <div style="color: #94a3b8; font-size: 0.8rem;">Direct Mobile / WhatsApp</div>
+                <a href="tel:7676341191" style="color: var(--accent-cyan); font-weight: 700; font-size: 1.1rem;">+91 7676341191</a>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <span style="font-size: 1.25rem;">✉️</span>
+              <div>
+                <div style="color: #94a3b8; font-size: 0.8rem;">Official Email</div>
+                <a href="mailto:syedakhilwaterpurifierservice@gmail.com" style="color: #f1f5f9;">syedakhilwaterpurifierservice@gmail.com</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="background: #1e293b; padding: 2rem; border-radius: var(--radius-lg); border: 1px solid #334155;">
+          <h3 style="margin-bottom: 1rem;">Why Customers Choose Us</h3>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.8rem; color: #cbd5e1;">
+            <li>✅ <strong>Fast Response:</strong> Technician arrival within 60 minutes.</li>
+            <li>✅ <strong>Transparent Rates:</strong> No hidden inspection fees or inflated spare prices.</li>
+            <li>✅ <strong>100% Genuine Spare Parts:</strong> Brand certified membranes, filters & AC gas.</li>
+            <li>✅ <strong>Service Guarantee:</strong> 30 days free post-service warranty on all repairs.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer style="background: #090d16; color: #64748b; text-align: center; padding: 1.5rem 0; font-size: 0.85rem; border-top: 1px solid #1e293b;">
+    <div class="container">
+      © 2026 Syed Akhil Water Purifier & Air Conditioner Services. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Booking Confirmation Success Modal -->
+  <div id="bookingModal" class="modal-overlay">
+    <div class="modal-card">
+      <div style="text-align: center;">
+        <div style="font-size: 3rem; margin-bottom: 0.5rem;">🎉</div>
+        <h3 style="font-size: 1.5rem; color: var(--text-main); margin-bottom: 0.5rem;">Booking Confirmed!</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem;">Thank you! Your service request has been received by Syed Akhil.</p>
+        
+        <div style="background: var(--bg-alt); padding: 1.25rem; border-radius: var(--radius-md); margin-bottom: 1.5rem;">
+          <div style="font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Your Booking Tracking Code</div>
+          <div id="modalOrderCode" style="font-family: 'Space Grotesk', sans-serif; font-size: 2rem; font-weight: 800; color: var(--primary-blue); margin: 0.25rem 0;">
+            AKH-00000
+          </div>
+          <div style="font-size: 0.85rem; color: var(--text-muted);">Keep this code to track your technician's status</div>
+        </div>
+
+        <div style="display: flex; gap: 1rem;">
+          <a id="modalWhatsAppBtn" href="#" target="_blank" class="btn btn-whatsapp" style="flex: 1;">
+            💬 Notify via WhatsApp
+          </a>
+          <button type="button" onclick="closeModal()" class="btn btn-outline" style="flex: 1;">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
